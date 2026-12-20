@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>Boletim Escolar | Demonstração</title>
+<style>
+:root{--ink:#171717;--muted:#686868;--line:#dedede;--paper:#fff;--bg:#f3f3f3;--soft:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#171717;color:white;padding:24px max(22px,calc((100% - 1120px)/2));border-bottom:5px solid #aaa}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:46px;height:46px;border:1px solid #aaa;display:grid;place-items:center;font-weight:800;letter-spacing:-2px;font-size:18px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:#c9c9c9;font-weight:700}.brand h1{font-size:20px;line-height:1.2;margin:3px 0 0;letter-spacing:.01em}
+.wrap{max-width:1120px;margin:26px auto;padding:0 20px 50px}.notice{background:#fff;border:1px solid #bdbdbd;border-left:5px solid #333;padding:12px 15px;margin-bottom:18px;font-size:13px}.notice strong{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:2px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:20px 0 14px}.top h2{font-size:25px;margin:0;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px;margin-top:3px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #222;background:#171717;color:#fff;border-radius:4px;padding:10px 14px;font:600 12px inherit;cursor:pointer}button.secondary{background:#fff;color:#171717;border-color:#aaa}button:hover{opacity:.82}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px #00000008}
+.info{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:16px}.field label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:5px}.field strong{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#fff;border:1px solid var(--line);padding:16px;border-radius:6px}.stat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.stat strong{display:block;font-size:30px;letter-spacing:-.05em;margin-top:3px}.stat small{color:var(--muted);font-size:11px}
+.table-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}.table-head h3{margin:0;font-size:17px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:690px}th{text-align:left;background:#f1f1f1;color:#444;text-transform:uppercase;font-size:10px;letter-spacing:.08em;padding:11px 10px;border-bottom:1px solid #ccc}td{padding:10px;border-bottom:1px solid #e8e8e8;font-size:13px}td:first-child{font-weight:650}.grade{width:62px;padding:7px 5px;border:1px solid #ccc;border-radius:4px;font:inherit;text-align:center;background:#fff}.average{font-weight:750;font-variant-numeric:tabular-nums}.status{font-size:11px;font-weight:700;white-space:nowrap}.ok{color:#245d3a}.warn{color:#805b18}.bad{color:#9a3030}.foot{font-size:11px;color:var(--muted);margin-top:12px}.bar{height:5px;background:#e7e7e7;border-radius:5px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#222;width:0}
+footer{text-align:center;color:#777;font-size:11px;padding:16px}
+@media(max-width:680px){header{padding:18px 20px}.wrap{margin:18px auto;padding:0 12px 35px}.top{align-items:start;flex-direction:column}.info{grid-template-columns:1fr 1fr}.info .field:first-child{grid-column:1/-1}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:25px}.panel{padding:14px}.actions button{flex:1}}
+@media print{body{background:white}.actions,.notice button{display:none!important}.wrap{max-width:none;margin:0;padding:0}.panel,.stat{box-shadow:none;break-inside:avoid}header{background:white;color:#111;border-bottom:2px solid #111;padding:14px 0}.eyebrow{color:#555}.notice{border:1px solid #777}.grade{border:0;padding:0}.bar{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">VE</div><div><div class="eyebrow">Ambiente escolar · modelo demonstrativo</div><h1>Vânia Laranjeira | Boletim Escolar</h1></div></div></header>
+<main class="wrap">
+<div class="notice"><strong>DEMONSTRAÇÃO — DADOS FICTÍCIOS</strong>Este é um protótipo para apresentação e testes. Não é um portal oficial e não contém registros escolares reais.</div>
+<div class="top"><div><h2>Resumo de desempenho</h2><div class="sub">Acompanhamento de notas por período letivo</div></div><div class="actions"><button class="secondary" id="reset">Restaurar exemplo</button><button class="secondary" id="print">Imprimir / PDF</button></div></div>
+<section class="panel info" aria-label="Dados do estudante">
+<div class="field"><label>Estudante</label><strong>José Pedro da Silva</strong></div>
+<div class="field"><label>Instituição (referência)</label><strong>Vânia Laranjeira</strong></div>
+<div class="field"><label>Ano letivo</label><strong>2026</strong></div>
+</section>
+<section class="stats">
+<div class="stat"><span>Média geral</span><strong id="overall">—</strong><small id="overallHint">Calculada com as notas preenchidas</small><div class="bar"><i id="overallBar"></i></div></div>
+<div class="stat"><span>Disciplinas</span><strong id="subjectCount">8</strong><small>Componentes curriculares</small></div>
+<div class="stat"><span>Situação estimada</span><strong id="situation" style="font-size:21px">Em andamento</strong><small>Considerando média 6,0</small></div>
+</section>
+<section class="panel">
+<div class="table-head"><div><h3>Notas por disciplina</h3><div class="sub">Edite os campos; as médias são atualizadas automaticamente.</div></div></div>
+<div class="table-wrap"><table><thead><tr><th>Disciplina</th><th>1º bim.</th><th>2º bim.</th><th>3º bim.</th><th>4º bim.</th><th>Média</th><th>Situação</th></tr></thead><tbody id="grades"></tbody></table></div>
+<div class="foot">As notas iniciais são apenas exemplos fictícios. Os dados editados ficam salvos neste navegador.</div>
+</section>
+<footer>Protótipo acadêmico • Sem vínculo com sistema oficial de gestão escolar</footer>
+</main>
+<script>
+const subjects=['Língua Portuguesa','Matemática','História','Geografia','Ciências','Inglês','Educação Física','Arte'];
+const sample=[[7.5,8,null,null],[6.5,7.5,null,null],[8,7,null,null],[7,8.5,null,null],[7.5,8,null,null],[8,8,null,null],[9,9,null,null],[8.5,8,null,null]];
+const key='boletim-demo-v1';
+let data;
+try{data=JSON.parse(localStorage.getItem(key))}catch(e){data=null}
+if(!Array.isArray(data)||data.length!==subjects.length)data=sample.map(x=>x.slice());
+const fmt=n=>n.toFixed(1).replace('.',',');
+function average(row){const nums=row.filter(v=>v!==null&&v!==''&&Number.isFinite(Number(v))).map(Number);return nums.length?nums.reduce((a,b)=>a+b,0)/nums.length:null}
+function save(){localStorage.setItem(key,JSON.stringify(data))}
+function render(){
+ const tbody=document.getElementById('grades');tbody.innerHTML='';
+ data.forEach((row,i)=>{
+  const avg=average(row), complete=row.every(v=>v!==null&&v!==''), status=avg===null?'Sem notas':!complete?'Em andamento':avg>=6?'Acima da média':'Atenção';
+  const tr=document.createElement('tr');
+  const name=document.createElement('td');name.textContent=subjects[i];tr.append(name);
+  row.forEach((v,j)=>{const td=document.createElement('td'),input=document.createElement('input');input.className='grade';input.type='number';input.min='0';input.max='10';input.step='0.1';input.inputMode='decimal';input.setAttribute('aria-label',subjects[i]+' '+(j+1)+'º bimestre');input.placeholder='—';input.value=v??'';input.addEventListener('input',()=>{const raw=input.value;data[i][j]=raw===''?null:Math.max(0,Math.min(10,Number(raw)));save();renderSummary();});td.append(input);tr.append(td)});
+  const a=document.createElement('td');a.className='average';a.textContent=avg===null?'—':fmt(avg);tr.append(a);
+  const s=document.createElement('td');s.className='status '+(avg===null?'':!complete?'warn':avg>=6?'ok':'bad');s.textContent=status;tr.append(s);tbody.append(tr);
+ });
+ renderSummary();
+}
+function renderSummary(){
+ const avgs=data.map(average).filter(v=>v!==null),overall=avgs.length?avgs.reduce((a,b)=>a+b,0)/avgs.length:null;
+ document.getElementById('overall').textContent=overall===null?'—':fmt(overall);
+ document.getElementById('overallBar').style.width=(overall===null?0:overall*10)+'%';
+ document.getElementById('overallHint').textContent=avgs.length+' de '+subjects.length+' disciplinas com notas';
+ const complete=data.every(r=>r.every(v=>v!==null&&v!==''));
+ document.getElementById('situation').textContent=overall===null?'Sem notas':!complete?'Em andamento':overall>=6?'Aprovado*':'Recuperação*';
+ document.getElementById('subjectCount').textContent=subjects.length;
+}
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Restaurar as notas fictícias de exemplo?')){data=sample.map(x=>x.slice());save();render()}});
+document.getElementById('print').addEventListener('click',()=>window.print());
+render();
+</script>
+</body></html>
